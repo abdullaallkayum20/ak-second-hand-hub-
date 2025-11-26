@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK Second-Hand Hub</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #111827;
+      --muted: #6b7280;
+      --radius-lg: 16px;
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: radial-gradient(circle at top left, #60a5fa, #1e293b 55%);
+      color: #fff;
+      padding: 28px 20px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .brand {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: rgba(241,245,249,0.9);
+    }
+
+    .header-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(241,245,249,0.6);
+      color: #e5e7eb;
+    }
+
+    .btn-outline:hover {
+      background: rgba(15,23,42,0.4);
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1120px;
+      margin: 22px auto 40px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 0.9rem;
+      background: transparent;
+    }
+
+    .pill-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #e5edff;
+      color: #1d4ed8;
+      border: 1px solid rgba(37,99,235,0.2);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    h2.section-title {
+      font-size: 1.25rem;
+      margin: 18px 2px 12px;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(15,23,42,0.85);
+      color: #e5e7eb;
+    }
+
+    .card-media {
+      position: relative;
+    }
+
+    .card-content {
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 4px;
+    }
+
+    .price {
+      color: #16a34a;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .condition {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      padding: 0 14px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-whatsapp {
+      background: #22c55e;
+      color: #f9fafb;
+      font-weight: 600;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-light {
+      background: #eff3ff;
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    .sell-section {
+      margin-top: 32px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1d4ed8, #22c55e);
+      color: #ecfdf5;
+      display: grid;
+      grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .sell-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .sell-section p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .sell-list {
+      font-size: 0.85rem;
+      margin-left: 14px;
+      margin-bottom: 8px;
+    }
+
+    .sell-card {
+      background: rgba(15,23,42,0.15);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    .contact-form {
+      margin-top: 26px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-form h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    textarea { min-height: 70px; resize: vertical; }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(37,99,235,0.2);
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 10px 20px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 720px) {
+      header { padding-bottom: 26px; }
+      .brand { font-size: 1.5rem; }
+      .sell-section {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AK • PRE-LOVED MARKET</div>
+    <div class="brand">AK Second-Hand Hub</div>
+    <p class="tagline">Phones, gadgets, fashion & more — সবকিছুই second-hand, কিন্তু smart choice।</p>
+    <div class="header-actions">
+      <a href="#sell" class="btn btn-primary">+ Sell Your Product</a>
+      <a href="#contact" class="btn btn-outline">WhatsApp Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="top-bar">
+      <div class="search-box">
+        <input type="text" placeholder="Search products (phone, sunglasses, watch...)" />
+      </div>
+    </section>
+
+    <div class="pill-filter">
+      <button class="pill">All</button>
+      <button class="pill">Phones</button>
+      <button class="pill">Electronics</button>
+      <button class="pill">Fashion</button>
+      <button class="pill">Accessories</button>
+    </div>
+
+    <h2 class="section-title">Featured Deals</h2>
+    <section class="product-grid">
+      <article class="card">
+        <div class="card-media">
+          <span class="badge">Phone</span>
+          <img src="https://via.placeholder.com/300x190?text=Used+iPhone" alt="Used iPhone" />
+        </div>
+        <div class="card-content">
+          <div class="card-title">iPhone 15 (Second-Hand)</div>
+          <div class="price-row">
+            <span class="price">$780</span>
+            <span class="condition">Condition: 9/10 • 128GB</span>
+          </div>
+          <p class="meta">Battery 90%, no major scratch, box & cable available.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-small btn-whatsapp" href="https://wa.me/your_number_here" target="_blank">WhatsApp Seller</a>
+          <button class="btn-small btn-light">Save</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <span class="badge">Fashion</span>
+          <img src="https://via.placeholder.com/300x190?text=Branded+Sunglasses" alt="Sunglasses" />
+        </div>
+        <div class="card-content">
+          <div class="card-title">Tom Ford Sunglasses (Original)</div>
+          <div class="price-row">
+            <span class="price">$120</span>
+            <span class="condition">Condition: 8.5/10</span>
+          </div>
+          <p class="meta">Used carefully, no major scratch on glass, original box not included.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-small btn-whatsapp" href="https://wa.me/your_number_here" target="_blank">WhatsApp Seller</a>
+          <button class="btn-small btn-light">Save</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <span class="badge">Electronics</span>
+          <img src="https://via.placeholder.com/300x190?text=Used+Laptop" alt="Laptop" />
+        </div>
+        <div class="card-content">
+          <div class="card-title">Dell Laptop (Student Use)</div>
+          <div class="price-row">
+            <span class="price">$350</span>
+            <span class="condition">i5 • 8GB RAM • 256GB SSD</span>
+          </div>
+          <p class="meta">Perfect for online class, YouTube, office work. Light scratches only.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-small btn-whatsapp" href="https://wa.me/your_number_here" target="_blank">WhatsApp Seller</a>
+          <button class="btn-small btn-light">Save</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <span class="badge">Accessories</span>
+          <img src="https://via.placeholder.com/300x190?text=Smartwatch" alt="Smartwatch" />
+        </div>
+        <div class="card-content">
+          <div class="card-title">Smartwatch Series 7</div>
+          <div class="price-row">
+            <span class="price">$80</span>
+            <span class="condition">Condition: 9/10</span>
+          </div>
+          <p class="meta">3 months used, good battery, strap included.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-small btn-whatsapp" href="https://wa.me/your_number_here" target="_blank">WhatsApp Seller</a>
+          <button class="btn-small btn-light">Save</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="sell" class="sell-section">
+      <div>
+        <h3>Sell Your Second-Hand Products</h3>
+        <p>Toronto-তে থাকো আর বাসায় পড়ে থাকা জিনিস বিক্রি করতে চাও? এখানে তুমি সহজে post করতে পারো:</p>
+        <ul class="sell-list">
+          <li>Mobile phone, laptop, tablet</li>
+          <li>Sunglasses, watch, jacket, shoes</li>
+          <li>Gaming accessories, headphones</li>
+        </ul>
+        <p style="font-size:0.8rem; opacity:0.9;">* আপাতত simple system: ফর্ম পূরণ করে details পাঠাবে, তারপর WhatsApp দিয়ে confirm করবে।</p>
+      </div>
+      <div class="sell-card">
+        <strong>Tip (Bangla):</strong>
+        <p style="margin-top:4px;">ভালো quality picture + honest condition লিখলে product অনেক দ্রুত বিক্রি হবে। Fake বলে কিছু লিখো না, long-term business করতে চাইলে বিশ্বাসই সব থেকে বড় জিনিস।</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-form">
+      <h3>Post a Product (Send Details)</h3>
+      <form>
+        <div class="form-row">
+          <div>
+            <label>Product Name</label>
+            <input type="text" placeholder="Example: iPhone 15, Tom Ford Sunglass" />
+          </div>
+          <div>
+            <label>Expected Price (USD/CAD)</label>
+            <input type="number" placeholder="Example: 120" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Category</label>
+            <input type="text" placeholder="Phone / Fashion / Electronics / Other" />
+          </div>
+          <div>
+            <label>Condition (out of 10)</label>
+            <input type="number" placeholder="Example: 8.5" />
+          </div>
+        </div>
+
+        <div>
+          <label>Short Description</label>
+          <textarea placeholder="Battery %, scratches, age of product, box আছে কি না— এসব লিখো"></textarea>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-small btn-whatsapp" onclick="alert('Form data will be sent via WhatsApp when connected to backend.')">Submit (Demo)</button>
+          <small style="color:#6b7280;">Real sell system later backend দিয়ে করা যাবে। এখন শুধু ডিজাইন ready।</small>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 AK Second-Hand Hub • Built for your second-hand business.
+  </footer>
+
+</body>
+</html>
+Eta ekon ki korte hobe amake hole daw ami phone e korbo tumi jerokom bolbe serokom 
